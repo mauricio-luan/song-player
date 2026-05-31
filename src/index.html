@@ -10,19 +10,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <title>Relaxa meu</title>
+    <title src=""></title>
   </head>
 
   <body>
     <div class="background">
-      <!-- <div>
-        <input type="file" name="inputfile" id="if" />
-      </div> -->
-
       <div class="player">
         <audio id="audio" type="audio"></audio>
 
-        <svg
+        <img id="song-album" src="" alt="album" />
+        <!-- <svg
           id="album"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 -960 960 960"
@@ -30,36 +27,48 @@
           <path
             d="M120-200q-33 0-56.5-23.5T40-280v-400q0-33 23.5-56.5T120-760h400q33 0 56.5 23.5T600-680v400q0 33-23.5 56.5T520-200H120Zm0-80h400v-400H120v400Zm40-80h320L376-500l-76 100-56-74-84 114Zm520 160v-560h80v560h-80Zm160 0v-560h80v560h-80Zm-720-80v-400 400Z"
           />
-        </svg>
+        </svg> -->
 
-        <span id="song-title">Dreams - 2004 Remaster</span>
+        <section id="song-data">
+          <span id="song-title"></span>
+          <span id="song-author"></span>
+        </section>
 
-        <button id="btn-previous">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-            <path
-              d="M220-240v-480h80v480h-80Zm520 0L380-480l360-240v480Zm-80-240Zm0 90v-180l-136 90 136 90Z"
-            />
-          </svg>
-        </button>
+        <section id="timer-data">
+          <hr id="song-timer" />
 
-        <button id="btn-play">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-            <path
-              d="M200-312v-336l240 168-240 168Zm320-8v-320h80v320h-80Zm160 0v-320h80v320h-80Z"
-            />
-          </svg>
-        </button>
+          <span id="initial-timer">00:00</span>
+          <span id="end-timer">04:32</span>
+        </section>
 
-        <button id="btn-next">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-            <path
-              d="M660-240v-480h80v480h-80Zm-440 0v-480l360 240-360 240Zm80-240Zm0 90 136-90-136-90v180Z"
-            />
-          </svg>
-        </button>
+        <section id="controls">
+          <button id="btn-previous">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+              <path
+                d="M220-240v-480h80v480h-80Zm520 0L380-480l360-240v480Zm-80-240Zm0 90v-180l-136 90 136 90Z"
+              />
+            </svg>
+          </button>
+
+          <button id="btn-play">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+              <path
+                d="M200-312v-336l240 168-240 168Zm320-8v-320h80v320h-80Zm160 0v-320h80v320h-80Z"
+              />
+            </svg>
+          </button>
+
+          <button id="btn-next">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+              <path
+                d="M660-240v-480h80v480h-80Zm-440 0v-480l360 240-360 240Zm80-240Zm0 90 136-90-136-90v180Z"
+              />
+            </svg>
+          </button>
+        </section>
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
   </body>
 </html>
