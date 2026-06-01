@@ -2,36 +2,22 @@
   {
     "id": 0,
     "title": "Dreams - 2004 Remaster",
-    "album": "/assets/albuns/1.jpg",
+    "album": "/assets/albuns/0.jpg",
     "author": "Fleetwood Mac",
     "src": "/media/Dreams (2004 Remaster).mp3"
   },
   {
     "id": 1,
-    "title": "Midnight in Harlem",
-    "album": "/assets/albuns/2.jpg",
-    "author": "Tedeschi Trucks Band",
-    "src": "/media/Midnight in Harlem.mp3"
+    "title": "Chuva com trovão",
+    "album": "/assets/albuns/1.jpg",
+    "author": "Sem autor",
+    "src": "/media/som-chuva-trovoes.mp3"
   },
   {
     "id": 2,
-    "title": "The Sensitive Kind",
-    "album": "/assets/albuns/3.jpg",
-    "author": "Eric Clapton",
-    "src": "/media/The Sensitive Kind.mp3"
-  },
-  {
-    "id": 3,
-    "title": "Don't Know Why",
-    "album": "/assets/albuns/4.jpg",
-    "author": "Norah Jones",
-    "src": "/media/Dont Know Why.mp3"
-  },
-  {
-    "id": 4,
-    "title": "Nick of Time",
-    "album": "/assets/albuns/5.jpg",
-    "author": "Bonnie Raitt",
-    "src": "/media/Nick of Time.mp3"
+    "title": "Chopin - Complete Nocturnes",
+    "album": "/assets/albuns/2.jpg",
+    "author": "Chopin",
+    "src": "/media/Chopin-Complete-Nocturnes.mp3"
   }
 ]
