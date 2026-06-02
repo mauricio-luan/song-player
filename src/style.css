@@ -82,6 +82,12 @@ body {
   width: 90%;
 }
 
+#song-timer-dinamyc {
+  color: aqua;
+  grid-row: 1;
+  grid-column: 1/4;
+}
+
 #initial-timer,
 #end-timer {
   display: flex;

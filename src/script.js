@@ -13,7 +13,8 @@ function getElements() {
     songTitle: document.getElementById("song-title"),
     songAlbum: document.getElementById("song-album"),
     songAuthor: document.getElementById("song-author"),
-    initalTimer: document.getElementById("initial-timer"),
+    timer: document.getElementById("song-timer-dinamyc"),
+    initialTimer: document.getElementById("initial-timer"),
     endTimer: document.getElementById("end-timer"),
   };
 }
@@ -23,13 +24,19 @@ function selectSong(el, song) {
   el.songAlbum.src = song.album;
   el.songTitle.innerText = song.title;
   el.songAuthor.innerText = song.author;
-  // el.initalTimer.innerText = el.player.currentTime;
-  // el.endTimer.innerText = el.player.duration / 60;
+  el.initialTimer.innerText = parseCurrentTime(el.player.currentTime);
+  el.timer.style.width = "0%";
 }
 
-function toMinutesAndSeconds(time) {
-  //ele vem em ms, eu preciso transformar ele em segundos
-  // para isso, eu preciso dividir em 60
+function parseCurrentTime(time) {
+  const minutes = parseInt(time / 60)
+    .toString()
+    .padStart(2, "0");
+  const seconds = parseInt(time % 60)
+    .toString()
+    .padStart(2, "0");
+
+  return `${minutes}:${seconds}`;
 }
 
 addEventListener("DOMContentLoaded", async () => {
@@ -39,6 +46,18 @@ addEventListener("DOMContentLoaded", async () => {
   let songIndex = 1;
 
   selectSong(el, songs[songIndex]);
+
+  el.player.ondurationchange = (event) => {
+    el.endTimer.innerText = parseCurrentTime(event.target.duration);
+  };
+
+  el.player.ontimeupdate = (event) => {
+    const currentTime = event.target.currentTime;
+    const progress = (currentTime / event.target.duration) * 100;
+
+    el.initialTimer.innerText = parseCurrentTime(currentTime);
+    el.timer.style.width = `${progress}%`;
+  };
 
   el.btnPlay.addEventListener("click", () => {
     if (!el.player.src) {
@@ -53,29 +72,23 @@ addEventListener("DOMContentLoaded", async () => {
     el.player.play();
   });
 
-  el.player.addEventListener("durationchange", (event) => {
-    el.endTimer.innerText = event.target.duration;
-  });
-
-  el.player.addEventListener("timeupdate", (event) => {
-    const time = event.target.currentTime;
-    let minutes = parseInt(time / 60)
-      .toString()
-      .padStart(2, "0");
-    let seconds = parseInt(time % 60)
-      .toString()
-      .padStart(2, "0");
-
-    el.initalTimer.innerText = `${minutes}:${seconds}`;
-  });
-
   el.btnPrevious.addEventListener("click", () => {
-    songIndex <= 0 ? (songIndex = songs.length - 1) : (songIndex -= 1);
+    if (songIndex <= 0) {
+      songIndex = songs.length - 1;
+    } else {
+      songIndex -= 1;
+    }
+
     selectSong(el, songs[songIndex]);
   });
 
   el.btnNext.addEventListener("click", () => {
-    songIndex < songs.length ? (songIndex += 1) : (songIndex = 0);
+    if (songIndex < songs.length - 1) {
+      songIndex += 1;
+    } else {
+      songIndex = 0;
+    }
+
     selectSong(el, songs[songIndex]);
   });
 });
